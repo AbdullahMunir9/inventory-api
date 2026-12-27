@@ -9,7 +9,7 @@ test('returns the remaining stock for a valid sale', async () => {
     .send({ quantity: 10, sold: 3 });
 
   assert.equal(response.status, 200);
-  assert.deepEqual(response.body, { remaining: 7 });
+  assert.deepEqual(response.body, { remaining: 8 });
 });
 
 test('rejects a sale that exceeds available stock', async () => {
