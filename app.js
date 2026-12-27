@@ -1,7 +1,20 @@
 const express = require('express');
+const client = require('prom-client');
 
 const app = express();
 app.use(express.json());
+
+const registry = new client.Registry();
+client.collectDefaultMetrics({ register: registry });
+
+app.get('/metrics', async (req, res, next) => {
+  try {
+    res.set('Content-Type', registry.contentType);
+    res.send(await registry.metrics());
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.get('/health', (req, res) => {
   res.json({ status: 'running' });
